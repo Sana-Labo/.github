@@ -42,6 +42,12 @@ Forks of private repositories stay private and are tied to your access. If your
 access to the upstream repository is removed, your fork is deleted. Get your
 work merged or saved locally before your access ends.
 
+## Issues and projects
+
+Track work with repository issues and GitHub Projects as described in
+[Issues and projects](docs/projects.md): issue types, labels, the Status of
+each issue, and how to link a pull request to its issue.
+
 ## Pull requests
 
 - Keep each pull request to one purpose that can be reviewed and reverted on its

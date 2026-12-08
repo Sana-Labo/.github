@@ -129,5 +129,9 @@ template, apply the same change to existing projects.
 2. Turn on the auto-add workflow for the project's repositories. The template
    does not copy auto-add workflows.
 3. Link the project's repositories and give its teams access.
-4. In the project's README, list its repositories, its decision makers, and any
+4. Set the project's base role. New projects start with the base role Write
+   for everyone in the organization. For a project that tracks private
+   repositories, set the base role to No access and grant access only through
+   the project's teams.
+5. In the project's README, list its repositories, its decision makers, and any
    option or field it adds.

@@ -5,9 +5,10 @@ This page describes how the Sana-Labo organization runs GitHub Actions safely.
 ## Pull requests from forks
 
 Workflow runs on pull requests from forks start automatically. They get a
-read-only token and no secrets. A repository that cannot meet the conditions in
-[CI for pull requests from forks](../CONTRIBUTING.md#ci-for-pull-requests-from-forks)
-turns on approval for these runs in its settings.
+read-only token and no secrets. Organization owners grant self-hosted runner
+groups that are not isolated only to repositories in which no one works from a
+fork. See
+[CI for pull requests from forks](../CONTRIBUTING.md#ci-for-pull-requests-from-forks).
 
 ## Self-hosted runners
 

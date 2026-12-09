@@ -60,17 +60,18 @@ each issue, and how to link a pull request to its issue.
 ## CI for pull requests from forks
 
 Workflows on pull requests from forks start automatically, without approval.
-This is safe only while every repository meets these conditions:
+Runs from forks use a read-only `GITHUB_TOKEN` and receive no repository secrets
+or variables. Organization settings enforce this, and a repository cannot loosen
+it. Checks that need secrets run after the change is merged.
 
-- Runs from forks use a read-only `GITHUB_TOKEN` and receive no repository
-  secrets or variables. Checks that need secrets run after the change is merged.
-- Workflows follow [Writing workflows](#writing-workflows), so a run from a fork
-  cannot reach trusted infrastructure.
+Because no one approves these runs, a pull request from a fork can change a
+workflow to run any code. What keeps that code away from internal systems is
+which repositories may use self-hosted runners:
 
-If a repository cannot meet these conditions, turn on approval for fork pull
-request workflows in that repository's Actions settings. A member with write
-access must then approve each run after reviewing the change, paying particular
-attention to changes under `.github/workflows/`.
+- Organization owners grant a runner group that is not isolated only to
+  repositories in which no one works from a fork.
+- Isolated runner groups, described in [Writing workflows](#writing-workflows),
+  may be granted to any repository.
 
 ## Writing workflows
 
@@ -101,9 +102,9 @@ request. Write workflows so that this cannot reach trusted infrastructure:
         github.event.pull_request.head.repo.full_name == github.repository
   ```
 
-  The required `policy-workflows` check currently requires this condition on
-  every self-hosted job, including jobs on isolated runner groups. It will
-  accept isolated runner groups once they are set up.
+  Where the `policy-workflows` check is required, it also requires this
+  condition on jobs that use isolated runner groups. It will accept isolated
+  runner groups once they are set up.
 
 - Deployment jobs run only on pushes to protected branches or on manual
   dispatch, never on `pull_request` events.

@@ -14,11 +14,11 @@ repository:
 - Some repositories also require status checks to pass before merging.
 
 These rules apply to everyone, including organization owners. Only organization
-owners can bypass the organization-wide rules, and only through a pull request.
-Rules that a repository adds itself have no bypass. In an emergency, an
-owner can merge a pull request that does not meet the requirements, and GitHub
-records the bypass. Owners cannot push directly to these branches. Bypass is
-not used for normal merges.
+owners can bypass the organization-wide branch rules, and only through a pull
+request. Rules that a repository adds itself have no bypass. In an emergency,
+an owner can merge a pull request that does not meet the requirements, and
+GitHub records the bypass. Owners cannot push directly to these branches.
+Bypass is not used for normal merges.
 
 ## How you contribute depends on your repository role
 
@@ -35,8 +35,7 @@ settings and administration.
 1. Fork the repository to your personal account.
 2. Create a branch in your fork and push your changes there.
 3. Open a pull request against the upstream repository.
-4. A member with write access approves the workflow run (see below), reviews
-   the change, and merges it.
+4. A member with write access reviews the change and merges it.
 
 Forks of private repositories stay private and are tied to your access. If your
 access to the upstream repository is removed, your fork is deleted. Get your
@@ -59,20 +58,43 @@ each issue, and how to link a pull request to its issue.
 
 ## CI for pull requests from forks
 
-Workflows on pull requests from forks do not start automatically. A member with
-write access must approve the run after reviewing the change. Reviewers should
-pay particular attention to changes under `.github/workflows/`.
+Workflows on pull requests from forks start automatically, without approval.
+Runs from forks use a read-only `GITHUB_TOKEN` and receive no repository secrets
+or variables. Organization settings enforce this, and a repository cannot loosen
+it. Checks that need secrets run after the change is merged.
 
-Approved runs use a read-only `GITHUB_TOKEN` and receive no repository secrets.
-Checks that need secrets run after the change is merged.
+In private repositories and their forks, only members with write access can
+push changes to files under `.github/`, such as workflows. If your change needs
+one, ask a member with write access to make it.
+
+The workflows still run the build and test scripts from the pull request, so a
+pull request from a fork can run any code. What keeps that code away from
+internal systems is which repositories may use self-hosted runners:
+
+- Organization owners grant a runner group that is not isolated only to
+  repositories in which no one works from a fork.
+- Isolated runner groups, described in [Writing workflows](#writing-workflows),
+  may be granted to any repository.
 
 ## Writing workflows
 
-A pull request from a fork runs the workflow files as changed in that pull
-request. Write workflows so that this cannot reach trusted infrastructure:
+A workflow run for a pull request from a fork runs the code in that pull
+request. Write workflows so that this code cannot reach trusted infrastructure:
 
-- Every job that runs on a self-hosted runner must skip pull requests from
-  forks. Add this condition to the job:
+- A job that runs pull requests from forks on a self-hosted runner must use an
+  isolated runner group. Every runner in an isolated runner group:
+
+  - runs each job in a new virtual machine created from a reviewed base image
+    and discards the machine when the job ends;
+  - cannot reach the internal company network, and reaches only the external
+    services the build needs, such as GitHub and package registries;
+  - keeps no long-lived credentials on the host or in the base image.
+
+  Organization owners create isolated runner groups and keep other runners out
+  of them.
+
+- Every other job that runs on a self-hosted runner must skip pull requests
+  from forks. Add this condition to the job:
 
   ```yaml
   jobs:
@@ -82,6 +104,10 @@ request. Write workflows so that this cannot reach trusted infrastructure:
         github.event_name != 'pull_request' ||
         github.event.pull_request.head.repo.full_name == github.repository
   ```
+
+  Where the `policy-workflows` check is required, it also requires this
+  condition on jobs that use isolated runner groups. It will accept isolated
+  runner groups once they are set up.
 
 - Deployment jobs run only on pushes to protected branches or on manual
   dispatch, never on `pull_request` events.

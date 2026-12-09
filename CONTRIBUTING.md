@@ -59,20 +59,38 @@ each issue, and how to link a pull request to its issue.
 
 ## CI for pull requests from forks
 
-Workflows on pull requests from forks do not start automatically. A member with
-write access must approve the run after reviewing the change. Reviewers should
-pay particular attention to changes under `.github/workflows/`.
+Workflows on pull requests from forks start automatically, without approval.
+This is safe only while every repository meets these conditions:
 
-Approved runs use a read-only `GITHUB_TOKEN` and receive no repository secrets.
-Checks that need secrets run after the change is merged.
+- Runs from forks use a read-only `GITHUB_TOKEN` and receive no repository
+  secrets or variables. Checks that need secrets run after the change is merged.
+- Workflows follow [Writing workflows](#writing-workflows), so a run from a fork
+  cannot reach trusted infrastructure.
+
+If a repository cannot meet these conditions, turn on approval for fork pull
+request workflows in that repository's Actions settings. A member with write
+access must then approve each run after reviewing the change, paying particular
+attention to changes under `.github/workflows/`.
 
 ## Writing workflows
 
 A pull request from a fork runs the workflow files as changed in that pull
 request. Write workflows so that this cannot reach trusted infrastructure:
 
-- Every job that runs on a self-hosted runner must skip pull requests from
-  forks. Add this condition to the job:
+- A job that runs pull requests from forks on a self-hosted runner must use an
+  isolated runner group. Every runner in an isolated runner group:
+
+  - runs each job in a new virtual machine created from a reviewed base image
+    and discards the machine when the job ends;
+  - cannot reach the internal company network, and reaches only the external
+    services the build needs, such as GitHub and package registries;
+  - keeps no long-lived credentials on the host or in the base image.
+
+  Organization owners create isolated runner groups and keep other runners out
+  of them.
+
+- Every other job that runs on a self-hosted runner must skip pull requests
+  from forks. Add this condition to the job:
 
   ```yaml
   jobs:
@@ -82,6 +100,10 @@ request. Write workflows so that this cannot reach trusted infrastructure:
         github.event_name != 'pull_request' ||
         github.event.pull_request.head.repo.full_name == github.repository
   ```
+
+  The required `policy-workflows` check currently requires this condition on
+  every self-hosted job, including jobs on isolated runner groups. It will
+  accept isolated runner groups once they are set up.
 
 - Deployment jobs run only on pushes to protected branches or on manual
   dispatch, never on `pull_request` events.

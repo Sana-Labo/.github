@@ -14,11 +14,11 @@ repository:
 - Some repositories also require status checks to pass before merging.
 
 These rules apply to everyone, including organization owners. Only organization
-owners can bypass the organization-wide rules, and only through a pull request.
-Rules that a repository adds itself have no bypass. In an emergency, an
-owner can merge a pull request that does not meet the requirements, and GitHub
-records the bypass. Owners cannot push directly to these branches. Bypass is
-not used for normal merges.
+owners can bypass the organization-wide branch rules, and only through a pull
+request. Rules that a repository adds itself have no bypass. In an emergency,
+an owner can merge a pull request that does not meet the requirements, and
+GitHub records the bypass. Owners cannot push directly to these branches.
+Bypass is not used for normal merges.
 
 ## How you contribute depends on your repository role
 
@@ -35,8 +35,7 @@ settings and administration.
 1. Fork the repository to your personal account.
 2. Create a branch in your fork and push your changes there.
 3. Open a pull request against the upstream repository.
-4. A member with write access approves the workflow run (see below), reviews
-   the change, and merges it.
+4. A member with write access reviews the change and merges it.
 
 Forks of private repositories stay private and are tied to your access. If your
 access to the upstream repository is removed, your fork is deleted. Get your
@@ -64,9 +63,13 @@ Runs from forks use a read-only `GITHUB_TOKEN` and receive no repository secrets
 or variables. Organization settings enforce this, and a repository cannot loosen
 it. Checks that need secrets run after the change is merged.
 
-Because no one approves these runs, a pull request from a fork can change a
-workflow to run any code. What keeps that code away from internal systems is
-which repositories may use self-hosted runners:
+In private repositories and their forks, only members with write access can
+push changes to files under `.github/`, such as workflows. If your change needs
+one, ask a member with write access to make it.
+
+The workflows still run the build and test scripts from the pull request, so a
+pull request from a fork can run any code. What keeps that code away from
+internal systems is which repositories may use self-hosted runners:
 
 - Organization owners grant a runner group that is not isolated only to
   repositories in which no one works from a fork.
@@ -75,8 +78,8 @@ which repositories may use self-hosted runners:
 
 ## Writing workflows
 
-A pull request from a fork runs the workflow files as changed in that pull
-request. Write workflows so that this cannot reach trusted infrastructure:
+A workflow run for a pull request from a fork runs the code in that pull
+request. Write workflows so that this code cannot reach trusted infrastructure:
 
 - A job that runs pull requests from forks on a self-hosted runner must use an
   isolated runner group. Every runner in an isolated runner group:

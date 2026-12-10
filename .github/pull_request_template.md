@@ -2,7 +2,7 @@
 
 ## Problem and evidence
 
-<!-- Explain the problem and the evidence that confirms it. If this PR completes an issue, link it with "Closes #<issue>". When the work needs several PRs, split the issue into sub-issues and close one sub-issue with each PR. For a small fix without an issue, explain why no prior decision was needed. -->
+<!-- Explain the problem and the evidence that confirms it. If this PR completes an issue and targets the default branch, link it with "Closes #<issue>". When the work needs several PRs, split the issue into sub-issues and close one sub-issue with each PR. For a small fix without an issue, explain why no prior decision was needed. -->
 
 ## Changes
 

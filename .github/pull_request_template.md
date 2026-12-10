@@ -2,7 +2,7 @@
 
 ## Problem and evidence
 
-<!-- Explain the problem and the evidence that confirms it. If this PR completes an issue and targets the default branch, link it with "Closes #<issue>". If there is no issue, explain why no prior decision was needed. -->
+<!-- Explain the problem and the evidence that confirms it. Link the issue this PR works on: use "Closes #<issue>" when this PR completes it and targets the default branch, and "Part of #<issue>" otherwise. For a small fix without an issue, explain why no prior decision was needed. -->
 
 ## Changes
 
@@ -16,11 +16,11 @@
 
 Summary:
 
-<!-- Summarize the verified scope and outcome. Group related checks instead of listing every command. Include an exact command only when it is needed to reproduce a result or explain environment-specific behavior. -->
+<!-- Summarize the verified scope and outcome. Group related checks instead of listing every command. Include an exact command only when it is needed to reproduce a result or explain environment-specific behavior. If a check failed or was skipped, state its reason, substitute evidence, and remaining risk. -->
 
 ## Dependencies and merge order
 
-<!-- Optional: delete this entire section when the PR is independent. Otherwise list the prerequisite PR, why it is required, and the merge order. -->
+<!-- Optional: delete this entire section when the PR is independent. Otherwise list the prerequisite PR, why it is required, and the bottom-up merge order. An upper layer may be reviewed in parallel but cannot merge until its prerequisite is merged and its base is updated. -->
 
 ## Review and risk
 

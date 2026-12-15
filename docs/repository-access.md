@@ -20,6 +20,10 @@ Each repository grants access in one of two ways:
   through teams grants access only through those teams.
 - Other repositories grant access to individual members.
 
+People who are not organization members cannot join a team, so they receive
+individual grants even in a repository that manages access through teams. See
+[Outside collaborators](outside-collaborators.md).
+
 ## When each role is granted
 
 | Role | Granted when |
@@ -37,14 +41,16 @@ describes how to work in each role.
 
 ## Project teams
 
-Repositories that manage access through teams use three teams per project,
-without a parent and child hierarchy:
+Repositories that manage access through teams use the following teams per
+project, without a parent and child hierarchy. Create the readers team only
+when the project needs it:
 
 | Team | Repository role | Members |
 | --- | --- | --- |
 | `<project>-pilots` | Maintain | People who lead development and are responsible for code review and merges |
 | `<project>-co-pilots` | Write | People who support the pilots and share responsibility for review and merges |
-| `<project>-contributors` | Read | Everyone else, who contributes through forks |
+| `<project>-contributors` | Triage | Everyone else, who contributes through forks and takes and manages issues |
+| `<project>-readers` | Read | Organization members who only propose changes, without managing issues |
 
 ## Requesting access
 

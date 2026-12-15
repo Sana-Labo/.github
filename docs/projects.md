@@ -27,9 +27,9 @@ Use a keyword only when the pull request completes the whole issue. If the work
 needs several pull requests, split the issue into sub-issues and close one
 sub-issue with each pull request.
 
-For a pull request that targets another branch, link the issue from the
-Development section of the issue instead. The link still updates the issue's
-status, but merging the pull request does not close the issue.
+A pull request that targets another branch is not linked by a keyword. Someone
+with write access can link it from the Development section of the issue. Close
+the issue yourself when the work is complete.
 
 ## Status
 

@@ -27,32 +27,59 @@ Use a keyword only when the pull request completes the whole issue. If the work
 needs several pull requests, split the issue into sub-issues and close one
 sub-issue with each pull request.
 
+A pull request that targets another branch is not linked by a keyword. Someone
+with write access can link it from the Development section of the issue. Close
+the issue yourself when the work is complete.
+
 ## Status
 
-Every project uses the same Status options:
+Every project uses GitHub's issue statuses as its Status options and keeps the
+two in sync:
 
-| Status | Meaning | Who moves the issue here |
+| Status | Meaning | When it changes |
 | --- | --- | --- |
-| Backlog | Recorded as work. Whether and when to do it is not decided | Added automatically |
-| Proposal | The direction is under discussion before work starts | The decision maker |
-| Ready | The direction is decided, and work can start | The decision maker |
-| In Progress | Implementation is underway | The assignee |
-| In Review | The result is under review | The assignee |
-| On Hold | Paused | The decision maker |
-| Done | Finished | Moved automatically when the issue is closed |
+| Backlog | Recorded as work. Whether and when to do it is not decided | Automatically when the issue is opened or reopened |
+| Todo | Assigned, not started yet | Automatically when someone is assigned |
+| In progress | Implementation is underway | Automatically when a linked draft pull request is opened. For work without a pull request, the assignee moves it |
+| In review | The result is under review | Automatically when a linked pull request is marked ready for review |
+| Done | Finished | Automatically when the issue is closed as completed. Merging a linked pull request into the default branch closes the issue |
+| Not planned | Decided not to do | Automatically when the issue is closed as not planned |
+| Duplicate | Same as another issue | Automatically when the issue is closed as a duplicate |
 
-- An issue with a clear direction goes from Backlog straight to Ready, without
-  Proposal.
+- Automatic changes happen only for pull requests linked to the issue, as
+  described in the section above.
+- Do not add or rename Status options. Sync matches options by name, so an
+  option with another name is not connected to the issue's status.
+
+### Sync
+
+Turn on "Sync with issue status" in the project's workflows. With sync on:
+
+- When an issue's status changes, its item moves to the same column.
+- When you move an item on the board, the issue's status changes too. Moving
+  an item to Done, Not planned, or Duplicate closes the issue, and moving a
+  closed issue to another column reopens it.
+- Changing a status requires the Triage role or higher in the repository.
+
+Issue statuses and sync are in public preview on GitHub. If their behavior
+changes, this page is updated.
+
+### When work is blocked or needs a decision
+
+Status shows only how far the work has progressed. Show why work has stopped as
+follows:
+
+| Situation | How to show it |
+| --- | --- |
+| A decision is needed before work continues | Add the `needs decision` label. Remove it when the decision maker decides |
+| Another issue must finish first | Mark the issue as blocked by that issue. The mark clears when the blocking issue is closed |
+| The work is set aside for now | Move it back to Backlog |
+| The work will not be done | Close it as not planned, with the reason in a comment |
+
 - Each repository's documentation names its decision maker, for example the
   project's pilots.
-- Whether an issue was completed or not planned is recorded by the reason you
-  choose when you close it, not by Status.
-- A project may add an option it needs. Describe the option in the project's
-  README.
-
-GitHub's native issue statuses are in public preview. Do not turn on status
-sync between issues and projects. We will review it after it becomes generally
-available.
+- An issue can only be blocked by another issue. When work waits for a pull
+  request, use the issue that the pull request closes.
 
 ## Classifying issues
 
@@ -71,12 +98,17 @@ available.
 ## Labels
 
 Use labels only for what an issue type and a close reason cannot express. The
-organization uses two labels:
+organization uses three labels:
 
 | Label | Meaning |
 | --- | --- |
 | `good first issue` | Good work for someone new to the repository |
 | `help wanted` | Looking for someone to take this on |
+| `needs decision` | A decision is needed before work continues. Remove it when the decision maker decides |
+
+The organization's default labels are set to these three, so new repositories
+get them automatically. Create them in an existing repository when it needs
+them.
 
 Do not use labels for what other features already record:
 
@@ -84,7 +116,8 @@ Do not use labels for what other features already record:
 | --- | --- |
 | `bug`, `enhancement`, `documentation`, `question` | The issue type |
 | `wontfix`, `invalid` | Close as not planned, with the reason in a comment |
-| `duplicate` | A comment `Duplicate of #12`, then close as not planned |
+| `duplicate` | Close as a duplicate and choose the original issue |
+| `blocked`, `on hold` | A blocked-by link, or the `needs decision` label |
 
 A repository may add labels it needs, such as labels for areas of the code.
 Describe them in the repository's documentation.
@@ -108,11 +141,15 @@ Views:
 | View | Layout | Filter | Grouped and sorted by |
 | --- | --- | --- | --- |
 | Board | Board, one column per Status | None | Sorted by Priority |
-| Triage | Table | `status:Backlog,Proposal` | Grouped by Status, sorted by Priority, then oldest first |
-| My work | Table | `assignee:@me -status:Done` | Grouped by Status |
+| Triage | Table | `status:Backlog` | Grouped by Status, sorted by Priority, then oldest first |
+| My work | Table | `assignee:@me is:open` | Grouped by Status |
 | Priority | Table | `is:open` | Grouped by Priority, sorted by Status |
 
 Workflows:
+
+"Sync with issue status" is on. With sync on, the built-in workflows below use
+the value that matches the issue's status instead of the configured value. For
+example, an issue closed as not planned is set to Not planned, not Done.
 
 - An item added to the project is set to Backlog.
 - A closed issue is set to Done.
@@ -134,4 +171,4 @@ template, apply the same change to existing projects.
    repositories, set the base role to No access and grant access only through
    the project's teams.
 5. In the project's README, list its repositories, its decision makers, and any
-   option or field it adds.
+   field it adds.

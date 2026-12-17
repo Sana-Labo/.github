@@ -42,8 +42,8 @@ describes how to work in each role.
 ## Project teams
 
 Repositories that manage access through teams use the following teams per
-project, without a parent and child hierarchy. Create the readers team only
-when the project needs it:
+project, without a parent and child hierarchy. Create the co-pilots and
+readers teams only when the project needs them:
 
 | Team | Repository role | Members |
 | --- | --- | --- |

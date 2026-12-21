@@ -5,13 +5,16 @@ not have its own `CONTRIBUTING.md`. A repository's own guide takes precedence.
 
 ## Protected branches
 
-The default branch, `main`, and `develop` are protected in every active
+The default branch, `main`, and `production` are protected in every active
 repository:
 
 - Changes land only through pull requests. Direct pushes are rejected.
 - Force pushes are blocked.
 - The branches cannot be deleted.
 - Some repositories also require status checks to pass before merging.
+
+A repository that uses other long-lived branches, such as `develop`, protects
+them with its own rules.
 
 These rules apply to everyone, including organization owners. Only organization
 owners can bypass the organization-wide branch rules, and only through a pull
@@ -64,8 +67,9 @@ workflow is based on GitLab Flow.
 
 ### Review
 
-The first decision maker who picks up a pull request marked ready for review
-reviews it briefly and merges it. In-depth review of a whole version happens
+The first member with Write access or higher who picks up a pull request
+marked ready for review reviews it briefly and merges it. Members with Write
+access or higher can also merge their own pull requests. In-depth review of a whole version happens
 before release. There are no numeric rules, such as a number of reviewers or a
 review deadline. Revisit this when the organization grows into several layers
 of teams.

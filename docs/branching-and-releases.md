@@ -17,16 +17,17 @@ rules take precedence.
 ```mermaid
 flowchart LR
   I["issue"] --> W["work branch<br/>feat/…, fix/…"]
-  W -->|"draft PR → ready for review"| R{"light review by<br/>a decision maker"}
+  W -->|"draft PR → ready for review"| R{"light review by<br/>Write or higher"}
   R -->|merge| M["main"]
 ```
 
 1. Open an issue. Statuses and labels follow [Issues and projects](projects.md).
+   A small fix can go straight to a draft pull request.
 2. Create a short-lived work branch from the latest `main`. Name it according
    to the repository's rules.
 3. Open a draft pull request, and mark it ready for review when it is prepared.
-4. The first decision maker who picks it up reviews it briefly and merges it
-   into `main`. See [Pull requests](../CONTRIBUTING.md#pull-requests) in the
+4. The first member with Write access or higher who picks it up reviews it
+   briefly and merges it into `main`. See [Pull requests](../CONTRIBUTING.md#pull-requests) in the
    contributing guide.
 
 `main` is the default branch and the integration branch. All work lands there.
@@ -50,8 +51,8 @@ flowchart LR
 | --- | --- | --- |
 | `main` | Default and integration branch | Permanent |
 | `release/vX.Y.Z` | Pre-release verification. Cut from `main` at release time; the version is reviewed in depth and tested here | Deleted after it merges into `production` |
-| `production` | Deployment branch. Only verified versions enter it, through merge commits, and each merge is tagged | Permanent, created at the first production release |
-| `hotfix/vX.Y.Z` | Urgent fix for a deployed version. Branched from `production`, merged into `production`, and also applied to `main` | Deleted after merging |
+| `production` | Deployment branch. Only verified versions enter it, through merge commits, and each merge is tagged. The organization's branch rules protect it like `main` | Permanent, created at the first production release |
+| `hotfix/vX.Y.Z` | Urgent fix for a deployed version, named after the version it releases, for example `hotfix/v0.3.1`. Branched from `production`, merged into `production`, and also applied to `main` | Deleted after merging |
 
 - A version is not assembled feature by feature. Everything on `main` at the
   time of the cut is the version; work merged into `main` afterward goes to the
@@ -82,9 +83,10 @@ These rules apply from the first tag.
   deleting and moving tags.
 - While the version is `0.y.z`, no compatibility is promised. Increase the
   numbers as follows:
-  - MINOR for a release that includes new functionality. It may break
+  - MINOR for a release that adds functionality or breaks compatibility.
+  - PATCH for any other release, such as bug fixes, urgent fixes, and
+    refactoring, dependency upgrades, or performance improvements that keep
     compatibility.
-  - PATCH for a release that contains only bug fixes and urgent fixes.
 - From `1.0.0`, follow SemVer as is. Within the same MAJOR version, MINOR and
   PATCH upgrades stay compatible, and breaking changes happen only in a new
   MAJOR version. Each repository decides when to release `1.0.0`.

@@ -26,7 +26,8 @@ Summary:
 
 <!-- Identify only material review focus, compatibility impact, or follow-up work. -->
 
-- [ ] This touches a high-risk area: a public API, a schema or migration, authentication or authorization, a production dependency, CI, or deployment.
+- [ ] This needed agreement before implementation: authentication or authorization, personal data or data retention, actions in external systems, a production dependency, CI or branch rules, or deployment and release policy.
+- [ ] This affects compatibility: a public API, a data format, a schema, or a migration.
 - [ ] This changes generated output or a lockfile.
 
-<!-- If you checked the first box, state how the change was agreed before implementation and how to roll it back. Merge requirements are in the repository's contributing guide; the organization defaults are in https://github.com/Sana-Labo/.github/blob/main/CONTRIBUTING.md. -->
+<!-- If you checked the first box, link the issue where the change was agreed. If you checked the second box, state the compatibility impact and how to roll it back. Merge requirements are in the repository's contributing guide; the organization defaults are in https://github.com/Sana-Labo/.github/blob/main/CONTRIBUTING.md. -->

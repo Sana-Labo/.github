@@ -71,7 +71,7 @@ follows:
 
 | Situation | How to show it |
 | --- | --- |
-| A decision is needed before work continues | Add the `needs decision` label. Remove it when the decision maker decides |
+| A decision is needed before work continues | Anyone who sees that a decision is needed adds the `needs decision` label. While it is on, keep linked pull requests in draft and do not merge them. The decision maker removes it after deciding |
 | Another issue must finish first | Mark the issue as blocked by that issue. The mark clears when the blocking issue is closed |
 | The work is set aside for now | Move it back to Backlog |
 | The work will not be done | Close it as not planned, with the reason in a comment |
@@ -104,7 +104,7 @@ organization uses three labels:
 | --- | --- |
 | `good first issue` | Good work for someone new to the repository |
 | `help wanted` | Looking for someone to take this on |
-| `needs decision` | A decision is needed before work continues. Remove it when the decision maker decides |
+| `needs decision` | A decision is needed before work continues. Anyone can add it; the decision maker removes it after deciding |
 
 The organization's default labels are set to these three, so new repositories
 get them automatically. Create them in an existing repository when it needs

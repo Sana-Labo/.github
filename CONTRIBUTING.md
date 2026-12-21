@@ -5,13 +5,16 @@ not have its own `CONTRIBUTING.md`. A repository's own guide takes precedence.
 
 ## Protected branches
 
-The default branch, `main`, and `develop` are protected in every active
+The default branch, `main`, and `production` are protected in every active
 repository:
 
 - Changes land only through pull requests. Direct pushes are rejected.
 - Force pushes are blocked.
 - The branches cannot be deleted.
 - Some repositories also require status checks to pass before merging.
+
+A repository that uses other long-lived branches, such as `develop`, protects
+them with its own rules.
 
 These rules apply to everyone, including organization owners. Only organization
 owners can bypass the organization-wide branch rules, and only through a pull
@@ -47,6 +50,12 @@ Track work with repository issues and GitHub Projects as described in
 [Issues and projects](docs/projects.md): issue types, labels, the Status of
 each issue, and how to link a pull request to its issue.
 
+## Branches and releases
+
+Follow [Branches and releases](docs/branching-and-releases.md) for the current
+workflow, the release flow overview, and the rules for tags and versions. The
+workflow is based on GitLab Flow.
+
 ## Pull requests
 
 - Keep each pull request to one purpose that can be reviewed and reverted on its
@@ -55,6 +64,32 @@ each issue, and how to link a pull request to its issue.
 - Keep your branch up to date with the target branch before asking for a merge.
 - Do not commit secrets, credentials, or personal data. If you push one by
   mistake, tell a repository maintainer immediately so it can be rotated.
+
+### Review
+
+The first member with Write access or higher who picks up a pull request
+marked ready for review reviews it briefly and merges it. Members with Write
+access or higher can also merge their own pull requests. In-depth review of a whole version happens
+before release. There are no numeric rules, such as a number of reviewers or a
+review deadline. Revisit this when the organization grows into several layers
+of teams.
+
+### Changes that need agreement before implementation
+
+Agree with a decision maker in an issue before implementing a change only when
+it is hard to reverse or affects security or operations:
+
+- Authentication, authorization, personal data, or data retention
+- Actions performed in external systems
+- Adding or removing production dependencies, or upgrades that affect
+  compatibility
+- CI verification scope, required checks, runner permissions, or branch rules
+- Deployment, operations, or release policies
+
+Open a pull request for any other change without prior agreement. Mark changes
+that affect compatibility, such as a public API, a data format, a schema, or a
+migration, and the decision maker reviews their compatibility impact and
+rollback before merging. A repository may add items to either list.
 
 ## CI for pull requests from forks
 

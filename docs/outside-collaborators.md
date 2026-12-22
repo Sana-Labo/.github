@@ -40,8 +40,6 @@ contractors.
 - **Only organization owners invite outside collaborators.**
   - In this organization, only owners hold Admin on repositories, so this holds
     without a separate setting.
-  - The setting that restricts invitations to owners is available only on
-    GitHub Enterprise Cloud.
 - **Check paid seats before inviting.** Each outside collaborator added to a
   private repository uses one paid seat.
 - **Have them turn on two-factor authentication first.** The organization

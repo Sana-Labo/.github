@@ -7,22 +7,8 @@ their own `CONTRIBUTING.md`.
 
 ## Protected branches
 
-The default branch and `main` are protected in every active repository:
-
-- Changes land only through pull requests. Direct pushes are rejected.
-- Force pushes are blocked.
-- The branches cannot be deleted.
-- Some repositories also require status checks to pass before merging.
-
-A repository that uses other long-lived branches, such as `develop` or
-`production`, protects them with its own rules.
-
-These rules apply to everyone, including organization owners. Only organization
-owners can bypass the organization-wide branch rules, and only through a pull
-request. Rules that a repository adds itself have no bypass. In an emergency,
-an owner can merge a pull request that does not meet the requirements, and
-GitHub records the bypass. Owners cannot push directly to these branches.
-Bypass is not used for normal merges.
+Which branches are protected in every repository, and when the rules can be
+bypassed, is described in [Protected branches](docs/protected-branches.md).
 
 ## How you contribute depends on your repository role
 
@@ -32,7 +18,8 @@ Bypass is not used for normal merges.
 | Read, Triage, Moderate | Fork the repository, push to your fork, and open a pull request from the fork | A member with write access reviews and merges it |
 
 Maintain and Admin do not add merge rights beyond Write. They add repository
-settings and administration.
+settings and administration. When each role is granted is described in
+[Repository access](docs/repository-access.md).
 
 ### Working from a fork
 
@@ -63,67 +50,24 @@ only the rules on this page; ask its maintainers about anything else.
 - Keep each pull request to one purpose that can be reviewed and reverted on its
   own.
 - Describe what changed, why, and how you verified it.
+- Write pull request titles and commit messages in
+  [Conventional Commits](https://www.conventionalcommits.org/) format, for
+  example `fix(api): …`.
 - Keep your branch up to date with the target branch before asking for a merge.
 - Do not commit secrets, credentials, or personal data. If you push one by
   mistake, tell a repository maintainer immediately so it can be rotated.
 
 ## CI for pull requests from forks
 
-Workflows on pull requests from forks start automatically, without approval.
-Runs from forks use a read-only `GITHUB_TOKEN` and receive no repository secrets
-or variables. Organization settings enforce this, and a repository cannot loosen
-it. Checks that need secrets run after the change is merged.
-
-In private repositories and their forks, only members with write access can
-push changes to files under `.github/`, such as workflows. If your change needs
-one, ask a member with write access to make it.
-
-The workflows still run the build and test scripts from the pull request, so a
-pull request from a fork can run any code. What keeps that code away from
-internal systems is which repositories may use self-hosted runners:
-
-- Organization owners grant a runner group that is not isolated only to
-  repositories in which no one works from a fork.
-- Isolated runner groups, described in [Writing workflows](#writing-workflows),
-  may be granted to any repository.
+How workflows run on pull requests from forks, and why some changes need a
+member with write access, is described in
+[CI and runners](docs/ci-and-runners.md#pull-requests-from-forks).
 
 ## Writing workflows
 
-A workflow run for a pull request from a fork runs the code in that pull
-request. Write workflows so that this code cannot reach trusted infrastructure:
-
-- A job that runs pull requests from forks on a self-hosted runner must use an
-  isolated runner group. Every runner in an isolated runner group:
-
-  - runs each job in a new virtual machine created from a reviewed base image
-    and discards the machine when the job ends;
-  - cannot reach the internal company network, and reaches only the external
-    services the build needs, such as GitHub and package registries;
-  - keeps no long-lived credentials on the host or in the base image.
-
-  Organization owners create isolated runner groups and keep other runners out
-  of them.
-
-- Every other job that runs on a self-hosted runner must skip pull requests
-  from forks. Add this condition to the job:
-
-  ```yaml
-  jobs:
-    build:
-      runs-on: [self-hosted, linux]
-      if: >-
-        github.event_name != 'pull_request' ||
-        github.event.pull_request.head.repo.full_name == github.repository
-  ```
-
-  Where the `policy-workflows` check is required, it also requires this
-  condition on jobs that use isolated runner groups. It will accept isolated
-  runner groups once they are set up.
-
-- Deployment jobs run only on pushes to protected branches or on manual
-  dispatch, never on `pull_request` events.
-- Do not use `pull_request_target` or `workflow_run` to check out or run code
-  from a pull request.
+Follow the rules in
+[Writing workflows](docs/ci-and-runners.md#writing-workflows) on the CI and
+runners page.
 
 ## Reporting security issues
 

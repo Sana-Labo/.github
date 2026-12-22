@@ -18,18 +18,13 @@ different rule, the repository's rule takes precedence.
 
 ## Linking pull requests to issues
 
-Write a closing keyword with the issue number in the pull request description,
-for example `Closes #12`. `Fixes` and `Resolves` work the same way. When the
-pull request is merged into the default branch, GitHub closes the issue.
-Keywords are ignored in pull requests that target any other branch.
+Use a closing keyword, such as `Closes #12`, only when the pull request
+completes the whole issue. If the work needs several pull requests, split the
+issue into sub-issues and close one sub-issue with each pull request.
 
-Use a keyword only when the pull request completes the whole issue. If the work
-needs several pull requests, split the issue into sub-issues and close one
-sub-issue with each pull request.
-
-A pull request that targets another branch is not linked by a keyword. Someone
-with write access can link it from the Development section of the issue. Close
-the issue yourself when the work is complete.
+How closing keywords work is described in
+[Linking a pull request to an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue)
+in the GitHub documentation.
 
 ## Status
 
@@ -53,16 +48,10 @@ two in sync:
 
 ### Sync
 
-Turn on "Sync with issue status" in the project's workflows. With sync on:
-
-- When an issue's status changes, its item moves to the same column.
-- When you move an item on the board, the issue's status changes too. Moving
-  an item to Done, Not planned, or Duplicate closes the issue, and moving a
-  closed issue to another column reopens it.
-- Changing a status requires the Triage role or higher in the repository.
-
-Issue statuses and sync are in public preview on GitHub. If their behavior
-changes, this page is updated.
+Turn on "Sync with issue status" in the project's workflows. How sync works is
+described in
+[Syncing statuses with projects](https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issue-statuses#syncing-statuses-with-projects)
+in the GitHub documentation.
 
 ### When work is blocked or needs a decision
 
@@ -71,7 +60,7 @@ follows:
 
 | Situation | How to show it |
 | --- | --- |
-| A decision is needed before work continues | Anyone who sees that a decision is needed adds the `needs decision` label. While it is on, keep linked pull requests in draft and do not merge them. The decision maker removes it after deciding |
+| A decision is needed before work continues | Add the `needs decision` label, described in [Labels](#labels) |
 | Another issue must finish first | Mark the issue as blocked by that issue. The mark clears when the blocking issue is closed |
 | The work is set aside for now | Move it back to Backlog |
 | The work will not be done | Close it as not planned, with the reason in a comment |
@@ -90,10 +79,6 @@ follows:
   - Task: any other piece of work, such as documentation or an investigation.
 - Do not put a prefix in issue titles. Write a sentence that says what is wrong
   or what is needed.
-- Pull request titles and commit messages follow
-  [Conventional Commits](https://www.conventionalcommits.org/), for example
-  `fix(api): …`. Pull requests and commits have no issue type, and release and
-  changelog tools read this format.
 
 ## Labels
 
@@ -133,29 +118,8 @@ Describe them in the repository's documentation.
 
 ## The Sana-Labo Projects template
 
-Create every project from the organization template **Sana-Labo Projects**. It
-contains the following.
-
-Views:
-
-| View | Layout | Filter | Grouped and sorted by |
-| --- | --- | --- | --- |
-| Board | Board, one column per Status | None | Sorted by Priority |
-| Triage | Table | `status:Backlog` | Grouped by Status, sorted by Priority, then oldest first |
-| My work | Table | `assignee:@me is:open` | Grouped by Status |
-| Priority | Table | `is:open` | Grouped by Priority, sorted by Status |
-
-Workflows:
-
-"Sync with issue status" is on. With sync on, the built-in workflows below use
-the value that matches the issue's status instead of the configured value. For
-example, an issue closed as not planned is set to Not planned, not Done.
-
-- An item added to the project is set to Backlog.
-- A closed issue is set to Done.
-- A reopened issue is set to Backlog.
-- Items closed more than two weeks ago are archived automatically. Archived
-  items stay available in the project's archive.
+Create every project from the organization template **Sana-Labo Projects**. The
+template defines the views and workflows that every project starts with.
 
 A project copies the template only when it is created. When you change the
 template, apply the same change to existing projects.
@@ -166,9 +130,8 @@ template, apply the same change to existing projects.
 2. Turn on the auto-add workflow for the project's repositories. The template
    does not copy auto-add workflows.
 3. Link the project's repositories and give its teams access.
-4. Set the project's base role. New projects start with the base role Write
-   for everyone in the organization. For a project that tracks private
-   repositories, set the base role to No access and grant access only through
-   the project's teams.
+4. Set the project's base role. For a project that tracks private
+   repositories, set it to No access and grant access only through the
+   project's teams.
 5. In the project's README, list its repositories, its decision makers, and any
    field it adds.

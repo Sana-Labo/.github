@@ -26,7 +26,6 @@ Summary:
 
 <!-- Identify only material review focus, compatibility impact, or follow-up work. -->
 
-- [ ] This needed agreement before implementation: authentication or authorization, personal data or data retention, actions in external systems, a production dependency, CI or branch rules, or deployment and release policy.
 - [ ] This changes generated output or a lockfile.
 
-<!-- If you checked the first box, link the issue where the change was agreed. Merge requirements are in the repository's contributing guide; the organization defaults are in https://github.com/Sana-Labo/.github/blob/main/CONTRIBUTING.md. -->
+<!-- Merge requirements are in the repository's contributing guide; the organization defaults are in https://github.com/Sana-Labo/.github/blob/main/CONTRIBUTING.md. -->

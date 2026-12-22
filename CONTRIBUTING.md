@@ -1,7 +1,9 @@
 # Contributing to Sana Labo repositories
 
-This guide applies to every repository in the Sana-Labo organization that does
-not have its own `CONTRIBUTING.md`. A repository's own guide takes precedence.
+This guide sets the rules that apply to every repository in the Sana-Labo
+organization. A repository's own `CONTRIBUTING.md` adds its workflow on top of
+these rules. GitHub shows this guide only in repositories that do not have
+their own `CONTRIBUTING.md`.
 
 ## Protected branches
 
@@ -53,8 +55,8 @@ each issue, and how to link a pull request to its issue.
 
 Each repository defines its own workflow in its `CONTRIBUTING.md`: its branches
 and releases, how pull requests are reviewed, and which changes need agreement
-before implementation. This guide sets only the rules that apply to every
-repository.
+before implementation. A repository without its own `CONTRIBUTING.md` follows
+only the rules on this page; ask its maintainers about anything else.
 
 ## Pull requests
 

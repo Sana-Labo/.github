@@ -22,7 +22,6 @@ flowchart LR
 ```
 
 1. Open an issue. Statuses and labels follow [Issues and projects](projects.md).
-   A small fix can go straight to a draft pull request.
 2. Create a short-lived work branch from the latest `main`. Name it according
    to the repository's rules.
 3. Open a draft pull request, and mark it ready for review when it is prepared.

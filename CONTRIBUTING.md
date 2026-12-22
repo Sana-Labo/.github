@@ -86,10 +86,8 @@ it is hard to reverse or affects security or operations:
 - CI verification scope, required checks, runner permissions, or branch rules
 - Deployment, operations, or release policies
 
-Open a pull request for any other change without prior agreement. Mark changes
-that affect compatibility, such as a public API, a data format, a schema, or a
-migration, and the decision maker reviews their compatibility impact and
-rollback before merging. A repository may add items to either list.
+Open a pull request for any other change without prior agreement. A
+repository may add items to this list.
 
 ## CI for pull requests from forks
 

@@ -61,9 +61,6 @@ Turn on "Sync with issue status" in the project's workflows. With sync on:
   closed issue to another column reopens it.
 - Changing a status requires the Triage role or higher in the repository.
 
-Issue statuses and sync are in public preview on GitHub. If their behavior
-changes, this page is updated.
-
 ### When work is blocked or needs a decision
 
 Status shows only how far the work has progressed. Show why work has stopped as
@@ -71,7 +68,7 @@ follows:
 
 | Situation | How to show it |
 | --- | --- |
-| A decision is needed before work continues | Anyone who sees that a decision is needed adds the `needs decision` label. While it is on, keep linked pull requests in draft and do not merge them. The decision maker removes it after deciding |
+| A decision is needed before work continues | Add the `needs decision` label, described in [Labels](#labels) |
 | Another issue must finish first | Mark the issue as blocked by that issue. The mark clears when the blocking issue is closed |
 | The work is set aside for now | Move it back to Backlog |
 | The work will not be done | Close it as not planned, with the reason in a comment |
@@ -90,10 +87,6 @@ follows:
   - Task: any other piece of work, such as documentation or an investigation.
 - Do not put a prefix in issue titles. Write a sentence that says what is wrong
   or what is needed.
-- Pull request titles and commit messages follow
-  [Conventional Commits](https://www.conventionalcommits.org/), for example
-  `fix(api): …`. Pull requests and commits have no issue type, and release and
-  changelog tools read this format.
 
 ## Labels
 
@@ -166,9 +159,8 @@ template, apply the same change to existing projects.
 2. Turn on the auto-add workflow for the project's repositories. The template
    does not copy auto-add workflows.
 3. Link the project's repositories and give its teams access.
-4. Set the project's base role. New projects start with the base role Write
-   for everyone in the organization. For a project that tracks private
-   repositories, set the base role to No access and grant access only through
-   the project's teams.
+4. Set the project's base role. For a project that tracks private
+   repositories, set it to No access and grant access only through the
+   project's teams.
 5. In the project's README, list its repositories, its decision makers, and any
    field it adds.

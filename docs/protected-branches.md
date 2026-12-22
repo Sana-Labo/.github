@@ -3,11 +3,11 @@
 This page describes the branch rules that the Sana-Labo organization applies to
 every active repository.
 
-The default branch, `main`, and `production` accept changes only through pull
-requests. Force pushes and branch deletion are blocked for everyone, including
-organization owners. Some repositories also require status checks to pass
-before merging. A repository that uses other long-lived branches, such as
-`develop`, protects them with its own rules.
+The default branch and `main` accept changes only through pull requests. Force
+pushes and branch deletion are blocked for everyone, including organization
+owners. Some repositories also require status checks to pass before merging. A
+repository that uses other long-lived branches, such as `develop` or
+`production`, protects them with its own rules.
 
 Anyone with Write access or higher can merge a pull request that meets these
 rules.

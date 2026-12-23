@@ -7,7 +7,7 @@ assignees: ""
 ---
 
 <!--
-Set the issue type: Bug, Feature, or Task. If a decision is needed before work continues, add the `needs decision` label.
+Set the issue type: Bug, Feature, or Task.
 Delete optional sections that do not apply. Do not fill sections with generic text.
 -->
 

@@ -78,8 +78,8 @@ own issue templates.
 
 GitHub does not combine the two sets. Once a repository has any template or
 template configuration in its own `.github/ISSUE_TEMPLATE` folder, none of the
-default templates appear there. When you add one, copy the default template
-into the same folder if the repository still needs it.
+default templates appear there. When you write templates for a repository, use
+the default template as a reference, or copy it into the repository's folder.
 
 ## Classifying issues
 

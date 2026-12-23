@@ -70,6 +70,17 @@ follows:
 - An issue can only be blocked by another issue. When work waits for a pull
   request, use the issue that the pull request closes.
 
+## Issue templates
+
+The organization's default [issue template](../.github/ISSUE_TEMPLATE/issue.md)
+is for any kind of work. It appears in every repository that does not have its
+own issue templates.
+
+GitHub does not combine the two sets. Once a repository has any template or
+template configuration in its own `.github/ISSUE_TEMPLATE` folder, none of the
+default templates appear there. When you write templates for a repository, use
+the default template as a reference, or copy it into the repository's folder.
+
 ## Classifying issues
 
 - Classify each issue with an issue type: Task, Bug, or Feature. Issue types
